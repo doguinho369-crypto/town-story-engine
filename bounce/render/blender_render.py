@@ -57,7 +57,8 @@ LOOK = bsets.look_for(SET_NAME, opt("--look", None) or data.get("look"))
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
-scene.render.engine = "BLENDER_EEVEE"
+_engines = scene.render.bl_rna.properties["engine"].enum_items.keys()
+scene.render.engine = "BLENDER_EEVEE" if "BLENDER_EEVEE" in _engines else "BLENDER_EEVEE_NEXT"
 scene.render.resolution_x, scene.render.resolution_y = RES
 scene.render.resolution_percentage = 100
 scene.render.fps = data["fps"]
